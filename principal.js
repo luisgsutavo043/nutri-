@@ -1,87 +1,53 @@
-//muda o nome a partir do seletor de classe
+// muda o nome a partir do seletor de classe
 var subtitulo = document.querySelector(".subtitulo");
+subtitulo.textContent = "Meus Pacientes";
 var titulo = document.querySelector(".titulo");
-titulo.textContent = "luis Nutriçao";
-subtitulo.textContent = "Meus pacientes";
+titulo.textContent = "luis Nutrição";
 
-//acesar a tag tr - paciente Paulo
-var paciente = document.querySelector ("#primeiro-paciente");
+//acessar a tag tr -menos o  paciente Paulo
+var pacientes = document.querySelectorAll(".paciente");
+for(var i =0; i < pacientes.length; i++){
+var paciente = pacientes[i];
 
-for(var i = 0; < paciente.length; i++){//seleciona o conteudo da tag
-    var tdPeso = paciente.querySelector(".info-peso");
-    
-    var peso = tdPeso.textContent;
-    
-    //seleciona o conteudo altura da tag
-    var tdAltura = paciente.querySelector(".info-altura");
-    
-    var altura = tdAltura.textContent;
-    
-    //calcula o imc
-    var imc = peso / (altura * altura);
-    
-    // acessa e altera imc
-    var tdImc = paciente.querySelector(".info-imc");
-    tdImc.textContent = imc;
-    
-    //variaveis com o valor true
-    var pesoValido = true;
-    var alturaVAlida = true;
-    
-    //define limites de peso e altura
-    if(peso <= 0 || peso >= 1000){
-        alert("peso invalido");
-       var pesoValido = false;
-       tdImcc.textContent ="altura invalida";
-    }
-    
-    if(altura <= 0 || altura >= 3.00){
-        alert("altura invalida");
-       var alturaValida = false;
-    }
-    
-    if (pesoValido && alturaValida){
-        var tdImc = paciente.querySelector(".info-imc");
-        tdImc.textContent = imc;
-    }
-    
-
-}
-
-//seleciona o conteudo da tag
+ // Seleciona o conteúdo do peso da tag
 var tdPeso = paciente.querySelector(".info-peso");
-
 var peso = tdPeso.textContent;
 
-//seleciona o conteudo altura da tag
+//Seleciona o conteúdo altura da tag
 var tdAltura = paciente.querySelector(".info-altura");
-
 var altura = tdAltura.textContent;
 
 //calcula o imc
-var imc = peso / (altura * altura);
+var imc = peso/ (altura * altura);
+imc = imc.toFixed(2);
 
-// acessa e altera imc
-var tdImc = paciente.querySelector(".info-imc");
-tdImc.textContent = imc;
-
-//variaveis com o valor true
+// variáveis com valor true
 var pesoValido = true;
-var alturaVAlida = true;
+var alturaValida =  true;
 
-//define limites de peso e altura
-if(peso <= 0 || peso >= 1000){
-    alert("peso invalido");
-   var pesoValido = false;
-   tdImcc.textContent ="altura invalida";
-}
-
-if(altura <= 0 || altura >= 3.00){
-    alert("altura invalida");
-   var alturaValida = false;
-}
-
-if (pesoValido && alturaValida){
+if(pesoValido && alturaValida){
+    // acessa e altera o imc
     var tdImc = paciente.querySelector(".info-imc");
     tdImc.textContent = imc;
+    }
+
+//define limites do peso/altura
+    if(peso <= 0 || peso >= 1000){
+        var pesoValido = false;
+        tdImc.textContent = "peso inválido";
+        paciente.classList.add("campo-invalido");
+        }
+
+if(altura < 0 || altura > 3.00){
+    var alturaValida = false;
+    tdImc.textContent = "altura inválida";
+    paciente.classList.add("campo-invalido");
+}
+}
+
+//QUANDO CLICAR NO TITULO, APAREÇA UMA MENSAGEM
+titulo.addEventListener('click' , mostraMensagem);
+
+function mostraMensagem(){
+    alert("Este elemento foi clicado");
 }
